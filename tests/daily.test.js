@@ -1,6 +1,6 @@
 // Run: node tests/daily.test.js            checks the format and pronunciation of every daily lesson
 //      node tests/daily.test.js --online   also opens each source and looks for the quoted evidence
-//      node tests/daily.test.js --online 2026-12-19   only that day's sources
+//      node tests/daily.test.js --online 2026-12-19   only the sources of lessons from that day on
 const fs = require('fs'), path = require('path');
 const KP = require('../phonetics.js'), check = require('../dailycheck.js');
 const dir = path.join(__dirname, '..', 'daily'), only = process.argv.find(a => /^\d{4}-/.test(a));
@@ -16,7 +16,7 @@ const lessons = files.map(f => { const l = read(f + '.json'); check(l, KP).forEa
 (async () => {
   if (process.argv.includes('--online')) {
     const pages = new Map();
-    for (const l of lessons.filter(x => !only || x.date === only)) for (const s of l.src) {
+    for (const l of lessons.filter(x => !only || x.date >= only)) for (const s of l.src) {
       if (!pages.has(s.u)) {
         const t = await fetch(s.u, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(40000) }).then(r => (r.ok ? r.text() : ''), () => '');
         pages.set(s.u, t.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/[\sː]+/g, ' '));

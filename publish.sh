@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 pids=(); for t in tests/*.test.js; do node "$t" & pids+=($!); done
-node tests/daily.test.js --online "$(node -p "require('./daily/index.json').days[0].date")" & pids+=($!)
+node tests/daily.test.js --online "$(date +%F)" & pids+=($!)  # every lesson from today on
 for p in "${pids[@]}"; do wait "$p" || { echo "Tests failed. Nothing was published."; exit 1; }; done
 rm -rf dist && mkdir dist && cp index.html style.css ./*.js dist/ && cp -r daily dist/
 git add -A
