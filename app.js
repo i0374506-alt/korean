@@ -8,10 +8,11 @@
 
   // ---- Saved progress (this phone only) ----
   const KEY = 'tieng-han-moi-ngay';
-  const S = { tab: 'words', day: 0, at: 0, known: {} };
+  const S = { tab: 'course', day: 0, at: 0, known: {}, lesson: 0, done: {} };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
   if (!DAYS[S.day]) S.day = 0;
   if (!DAYS[S.day].w[S.at]) S.at = 0;
+  if (!(S.lesson >= 0 && S.lesson < LESSONS.LESSONS.length)) S.lesson = 0;
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
   const knownIn = d => DAYS[d].w.filter(w => S.known[w[0]]).length;
   const lab = { i: 'ㄱ', m: 'ㅏ', f: '' };
@@ -160,6 +161,20 @@
       <div class="seg">${Object.entries(MODES).map(([k, t]) => `<button data-mode="${k}" aria-pressed="${k === mode}">${t}</button>`).join('')}</div>${body}</section></div>`;
   }
 
+  // ---- Voice line of a recording ----
+  function voiceLine(clip, text) {
+    const c = PITCH.contour(clip.buf.getChannelData(0), clip.buf.sampleRate);
+    if (c.length < 6) return '';
+    const st = c.map(p => p.st), lo = Math.min(...st), hi = Math.max(...st), mid = (lo + hi) / 2, span = Math.max(hi - lo, 8);
+    const t0 = c[0].t, len = Math.max(c[c.length - 1].t - t0, 0.1);
+    let d = '', prev = null;
+    c.forEach(p => { const x = 6 + ((p.t - t0) / len) * 288, y = 35 - ((p.st - mid) / span) * 54; d += `${prev && p.t - prev < 0.06 ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; prev = p.t; });
+    const end = /[.?!]$/.test(text) ? PITCH.ending(c) : null, ask = text.endsWith('?');
+    const note = !end ? '' : end === 'up' ? (ask ? 'Cuối câu lên giọng, đúng kiểu câu hỏi.' : 'Cuối câu đang lên giọng, dễ bị nghe thành câu hỏi. Hãy giữ phẳng hoặc hạ nhẹ.')
+      : ask ? 'Cuối câu chưa lên giọng. Với câu hỏi có hoặc không, hãy lên giọng ở cuối.' : 'Cuối câu phẳng hoặc hạ nhẹ, đúng kiểu câu kể.';
+    return `<svg class="voice" viewBox="0 0 300 70" role="img" aria-label="Đường giọng của bạn"><path d="${d}"/></svg><p class="small">Đường giọng của bạn: cao là giọng cao, thấp là giọng thấp. ${note}</p>`;
+  }
+
   // ---- Feedback ----
   const ERR = {
     'no-voice': 'Điện thoại chưa có giọng tiếng Hàn. Vào Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, Tiếng Hàn để tải.',
@@ -219,7 +234,7 @@
         face(b, false);
         if (clip) {
           p.querySelectorAll('[data-act=mine],[data-act=cmp]').forEach(x => { x.disabled = false; });
-          out.innerHTML = message(clip.quiet ? 'Tiếng ghi quá nhỏ. Hãy nói gần micro hơn rồi ghi lại.' : 'Đã ghi xong. Bấm “So mẫu với mình” để nghe hai giọng liền nhau.');
+          out.innerHTML = message(clip.quiet ? 'Tiếng ghi quá nhỏ. Hãy nói gần micro hơn rồi ghi lại.' : 'Đã ghi xong. Bấm “So mẫu với mình” để nghe hai giọng liền nhau.' + voiceLine(clip, text));
         }
       }
       if (kindOf === 'check') {
@@ -239,7 +254,8 @@
   function warn(t) { notice.hidden = false; notice.textContent = t; scrollTo(0, 0); }
   const say1 = t => SPEECH.speak(t, 0.75).catch(e => warn(ERR[codeOf(e)]));
 
-  const VIEWS = { words, talk, sounds, quiz: quizView };
+  const lessonTab = COURSE_TAB({ S, esc, sup, ko, shuffle, panel, head, draw: t => draw(t), icon: ICON, say: say1 });
+  const VIEWS = { course: lessonTab.view, words, talk, sounds, quiz: quizView };
   function draw(top) {
     const days = view.querySelector('.days'), x = days ? days.scrollLeft : null;
     view.innerHTML = VIEWS[S.tab]();
@@ -249,7 +265,7 @@
     if (top) scrollTo(0, 0);
     save();
   }
-  if (!VIEWS[S.tab]) S.tab = 'words';
+  if (!VIEWS[S.tab]) S.tab = 'course';
 
   document.addEventListener('click', ev => {
     const b = ev.target.closest('button');
@@ -259,6 +275,7 @@
     if (d.say1) return say1(d.say1);
     if (d.copy !== undefined) return navigator.clipboard.writeText(location.href).then(() => { b.textContent = 'Đã chép liên kết'; }, () => { b.textContent = location.href; });
     SPEECH.stopAll();
+    if (lessonTab.click(d)) return save();
     if (d.tab) { S.tab = d.tab; return draw(true); }
     if (d.day) { S.day = +d.day; S.at = 0; quiz = null; return draw(false); }
     if (d.go) { S.at = (S.at + +d.go + 10) % 10; return draw(true); }

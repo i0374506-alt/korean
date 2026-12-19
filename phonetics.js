@@ -70,7 +70,7 @@
           a.f = rest || 'ㄷ';
         }
         // stop + ㅎ -> aspirated
-        if (b.i === 'ㅎ' && (!spaced || b.ch === '해' || b.ch === '하')) {
+        if (b.i === 'ㅎ' && (!spaced || '해했하할'.includes(b.ch))) {
           let hit = '', keep = '';
           if ((a.f === 'ㄷ' || a.f === 'ㅌ') && b.m === 'ㅣ' && !spaced) hit = 'ㅊ';
           else if (a.f === 'ㄵ') { hit = 'ㅊ'; keep = 'ㄴ'; }
