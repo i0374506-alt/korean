@@ -149,3 +149,12 @@ td { border-top: 1px solid var(--line); padding: 4px 8px; } td button { min-heig
 ol.list.one button { grid-template-columns: minmax(0, 1fr) 22px; }
 .line details { border: 0; } .voice { display: block; width: 100%; margin-top: 10px; border-radius: 10px; background: var(--bg); } .voice path { fill: none; stroke: var(--spot); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .line { padding-inline: 12px; } .line .panel { gap: 8px; } .line .act { font-size: 15px; gap: 6px; padding: 6px; } .line .act svg { width: 15px; height: 15px; }
+
+/* Today, names, sources */
+.me { min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--chip); font-weight: 600; font-size: 14px; flex: none; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.src { list-style: none; padding: 0; margin: 12px 0 0; } .src li { border-top: 1px solid var(--line); padding: 10px 0; } .src b { display: block; } .src a { color: var(--spot); display: inline-block; padding: 6px 0; }
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 0 0 18px; padding: 14px 0 0; } legend { font-weight: 700; font-size: 18px; padding: 0 10px 0 0; }
+label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
+input, select { width: 100%; min-height: 48px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; } input:focus-visible, select:focus-visible { outline: 3px solid var(--spot); outline-offset: 1px; }
+.person { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-bottom: 8px; } .person button { min-height: 48px; padding: 0 6px; font-weight: 600; color: var(--no); } fieldset .act { width: 100%; margin-top: 10px; }
+#name-msg { min-height: 26px; margin-top: 8px; font-weight: 600; }

@@ -8,7 +8,7 @@
 
   // ---- Saved progress (this phone only) ----
   const KEY = 'tieng-han-moi-ngay';
-  const S = { tab: 'course', day: 0, at: 0, known: {}, lesson: 0, done: {} };
+  const S = { tab: 'daily', day: 0, at: 0, known: {}, lesson: 0, done: {}, daily: {}, names: {} };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
   if (!DAYS[S.day]) S.day = 0;
   if (!DAYS[S.day].w[S.at]) S.at = 0;
@@ -16,7 +16,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
   const knownIn = d => DAYS[d].w.filter(w => S.known[w[0]]).length;
   const lab = { i: 'ㄱ', m: 'ㅏ', f: '' };
-  let quiz = null;
+  let quiz = null, formMsg = '';
 
   const ICON = {
     play: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l13 8-13 8z"/></svg>',
@@ -92,7 +92,8 @@
         <div class="why"><h3>Mẹo cho người Việt</h3><p>${w[2]}</p></div></section>
       <section class="ex"><h2>Dùng trong câu</h2>${ko(w[3])}<p class="read">${sup(KP.respell(e))}</p><p>${w[4]}</p>${panel(w[3], true)}</section>
       <section><button class="act wide ${S.known[w[0]] ? '' : 'main'}" style="width:100%" data-known="${w[0]}">${ICON.check}<span>${S.known[w[0]] ? 'Đã thuộc. Bấm để bỏ đánh dấu' : 'Tôi đã thuộc từ này'}</span></button></section>
-      <section><h2>10 từ hôm nay</h2><ol class="list">${day.w.map((x, i) => `<li><button data-at="${i}" aria-current="${i === S.at}">${ko(x[0])}<span>${x[1]}</span><span class="tick">${S.known[x[0]] ? '✓' : ''}</span></button></li>`).join('')}</ol></section>
+      <section><h2>Hội thoại ngày ${S.day + 1}</h2><button class="act" style="width:100%" data-tab="talk"><span>Mở đoạn hội thoại</span></button></section>
+      <section><h2>10 từ của ngày ${S.day + 1}</h2><ol class="list">${day.w.map((x, i) => `<li><button data-at="${i}" aria-current="${i === S.at}">${ko(x[0])}<span>${x[1]}</span><span class="tick">${S.known[x[0]] ? '✓' : ''}</span></button></li>`).join('')}</ol></section>
       ${help()}</div>`;
   }
   const help = () => `<details><summary>Cách học và khi gặp lỗi trên iPhone</summary><ul>
@@ -254,18 +255,111 @@
   function warn(t) { notice.hidden = false; notice.textContent = t; scrollTo(0, 0); }
   const say1 = t => SPEECH.speak(t, 0.75).catch(e => warn(ERR[codeOf(e)]));
 
-  const lessonTab = COURSE_TAB({ S, esc, sup, ko, shuffle, panel, head, draw: t => draw(t), icon: ICON, say: say1 });
-  const VIEWS = { course: lessonTab.view, words, talk, sounds, quiz: quizView };
+  // ---- Names ----
+  const N = () => S.names, myName = () => (N().me && N().me.ko ? N().me : null);
+  const hello = () => `<button class="me" data-tab="me">${myName() ? `${esc(myName().vi || myName().ko)}` : 'Thêm tên của bạn'}</button>`;
+  const ROLE_OPT = r => Object.entries(PEOPLE.ROLES).map(([k, v]) => `<option value="${k}" ${k === r ? 'selected' : ''}>${v.n}</option>`).join('');
+  function meView() {
+    const n = N(), f = (id, label, v, extra) => `<label for="${id}">${label}</label><input id="${id}" value="${esc(v || '')}" autocomplete="off" autocapitalize="off" spellcheck="false" ${extra}>`;
+    const hangul = 'lang="ko" maxlength="8" placeholder="ví dụ: 지수"', latin = 'maxlength="20" placeholder="ví dụ: Su"';
+    const people = n.people || [];
+    const cards = (t, list, tip) => `<h3 style="margin-top:22px">${t}</h3>${tip ? `<p>${tip}</p>` : ''}${list.map(x => `<div class="line">${ko(x[0])}<p class="read">${sup(KP.respell(KP.pronounce(x[0])))}</p><p>${x[1]}</p>${panel(x[0], true)}</div>`).join('')}`;
+    const any = (n.me && n.me.ko) || (n.bf && n.bf.ko) || people.length;
+    return `<header class="band"><div class="wrap">${head('Tên của tôi', '')}<p class="ltitle">Nói bằng tên thật</p><p>Đăng ký tên, rồi các bài học sẽ dùng chính tên của bạn và những người quanh bạn.</p></div></header><div class="wrap">
+      <section><form id="names"><fieldset><legend>Tôi</legend>${f('me-vi', 'Tên thường gọi', n.me && n.me.vi, latin)}${f('me-ko', 'Tên viết bằng chữ Hàn', n.me && n.me.ko, hangul)}</fieldset>
+        <fieldset><legend>Bạn trai</legend>${f('bf-vi', 'Tên thường gọi', n.bf && n.bf.vi, latin)}${f('bf-ko', 'Tên viết bằng chữ Hàn', n.bf && n.bf.ko, hangul)}</fieldset>
+        <fieldset><legend>Những người quanh tôi</legend>${people.map((p, i) => `<div class="person"><div><label for="p-r${i}">Quan hệ</label><select id="p-r${i}">${ROLE_OPT(p.r)}</select></div><div>${f('p-n' + i, 'Tên chữ Hàn', p.ko, hangul)}</div><button type="button" data-person="${i}" aria-label="Xóa người này">Xóa</button></div>`).join('')}
+          <button type="button" class="act" data-person="add"><span>Thêm một người</span></button></fieldset>
+        <button class="act main" style="width:100%"><span>Lưu tên</span></button><p id="name-msg" role="status">${formMsg}</p>
+        <p class="small soft">Tên chỉ được lưu trong trình duyệt của điện thoại này, không gửi lên trang web.</p></form></section>
+      ${any ? `<section><h2>Luyện nói với người thật</h2><p>Máy hay nghe nhầm tên riêng. Với các câu có tên, hãy ưu tiên “So mẫu với mình”.</p>
+        ${n.me && n.me.ko ? cards('Tự giới thiệu', PEOPLE.me(n.me.ko)) : ''}${n.bf && n.bf.ko ? cards('Bạn trai', PEOPLE.bf(n.bf.ko), 'Con gái gọi bạn trai lớn tuổi hơn là 오빠, ít khi gọi tên.') : ''}
+        ${people.filter(p => p.ko && PEOPLE.ROLES[p.r]).map(p => cards(`${p.ko} · ${PEOPLE.ROLES[p.r].n}`, PEOPLE.ROLES[p.r].say(p.ko), PEOPLE.ROLES[p.r].tip(p.ko))).join('')}</section>` : ''}</div>`;
+  }
+  const val = id => { const e = document.getElementById(id); return e ? e.value.trim().replace(/\s+/g, ' ') : ''; };
+  function readForm() {
+    const n = { me: { vi: val('me-vi'), ko: val('me-ko') }, bf: { vi: val('bf-vi'), ko: val('bf-ko') }, people: [] };
+    (N().people || []).forEach((p, i) => n.people.push({ r: val('p-r' + i), ko: val('p-n' + i) }));
+    return n;
+  }
+  function saveNames() {
+    const n = readForm(), wrong = [n.me.ko, n.bf.ko, ...n.people.map(p => p.ko)].filter(t => t && !PEOPLE.HANGUL.test(t));
+    if (wrong.length) { document.getElementById('name-msg').textContent = `“${wrong[0]}” chưa phải chữ Hàn. Hãy viết bằng chữ Hàn, không có dấu cách, để điện thoại đọc đúng.`; return; }
+    n.people = n.people.filter(p => p.ko);
+    S.names = n; formMsg = 'Đã lưu.'; lessonTab.reset(); dailyTab.reset(); draw(false); formMsg = '';
+  }
+  // A damaged or hand-edited save must not break the page.
+  if (!S.names || typeof S.names !== 'object') S.names = {};
+  ['me', 'bf'].forEach(k => { if (S.names[k] && !PEOPLE.HANGUL.test(S.names[k].ko || '')) S.names[k].ko = ''; });
+  S.names.people = (Array.isArray(S.names.people) ? S.names.people : []).filter(p => p && PEOPLE.ROLES[p.r] && PEOPLE.HANGUL.test(p.ko || ''));
+  const mine = l => PEOPLE.personal(l, myName(), esc);
+
+  // ---- The 20 lessons ----
+  const { WEEKS, LESSONS: ALL } = LESSONS, tools = { esc, sup, ko, shuffle, panel, icon: ICON, say: t => say1(t) };
+  const lessonTab = COURSE_TAB(tools, {
+    cur: () => mine(ALL[S.lesson]),
+    header: l => { const n = S.lesson, w = Math.floor(n / 5); return `<header class="band"><div class="wrap">${head(`Tuần ${w + 1}: ${WEEKS[w]}`, `Xong ${Object.keys(S.done).length}/${ALL.length}`)}
+      <div class="days">${ALL.map((x, i) => `<button data-lesson="${i}" aria-current="${i === n}" aria-label="Bài ${i + 1}: ${x.t}" class="${S.done[i] ? 'done' : ''}">${i + 1}</button>`).join('')}</div><p class="ltitle">${l.t}</p><p>${l.hook}</p></div></header>`; },
+    after: () => `<section><h2>Tất cả bài học</h2>${WEEKS.map((w, i) => `<h3 style="margin-top:18px">Tuần ${i + 1}: ${w}</h3><ol class="list one">${ALL.slice(i * 5, i * 5 + 5).map((x, k) => { const id = i * 5 + k; return `<li><button data-lesson="${id}" aria-current="${id === S.lesson}"><span>${id + 1}. ${x.t}</span><span class="tick">${S.done[id] ? '✓' : ''}</span></button></li>`; }).join('')}</ol>`).join('')}</section>`,
+    finish: () => { S.done[S.lesson] = 1; },
+    next: () => (S.lesson < ALL.length - 1 ? `<button class="act main" data-lesson="${S.lesson + 1}"><span>Bài tiếp theo</span></button>` : ''),
+  });
+
+  // ---- Today's lesson: one small file per day, with its sources ----
+  const pad = n => String(n).padStart(2, '0'), iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const back = (date, n) => { const [y, m, d] = date.split('-').map(Number); return iso(new Date(y, m - 1, d - n)); };
+  const short = date => `${+date.slice(8)}/${+date.slice(5, 7)}`;
+  const D = { days: [], l: null, review: [], err: '' };
+  const getJson = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u); return r.json(); };
+  async function getDay(date) { const l = await getJson(`daily/${date}.json`); if (DAILY_CHECK(l, KP).length) throw new Error('bad lesson ' + date); return l; }
+  async function openDay(date) {
+    const want = D.want = date;
+    try {
+      const l = await getDay(date);
+      const old = await Promise.all([1, 3, 7].map(n => back(date, n)).filter(x => D.days.some(y => y.date === x)).map(x => getDay(x).catch(() => null)));
+      if (D.want !== want) return;
+      D.l = l; D.review = old.filter(Boolean); D.err = '';
+    } catch (e) { if (D.want !== want) return; D.l = null; D.err = 'Chưa tải được bài này. Hãy kiểm tra mạng rồi thử lại.'; }
+    dailyTab.reset();
+    if (S.tab === 'daily') draw(true);
+  }
+  async function loadDaily() {
+    try {
+      const today = iso(new Date()), i = await getJson('daily/index.json');
+      D.days = i.days.filter(d => /^\d{4}-\d\d-\d\d$/.test(d.date) && d.date <= today);
+      D.loaded = today;
+      if (D.days.length) return openDay(D.days[0].date);
+      D.err = 'Chưa có bài nào.';
+    } catch (e) { D.err = 'Chưa tải được bài hôm nay. Hãy kiểm tra mạng rồi thử lại.'; }
+    if (S.tab === 'daily') draw(false);
+  }
+  const dailyTab = COURSE_TAB(tools, {
+    cur: () => mine(D.l),
+    header: l => dailyHead(`<p class="ltitle">${l.t}</p><p>${l.hook}</p>`),
+    after: l => `${D.review.length ? `<section><h2>Ôn lại bài cũ</h2><p>Gặp lại sau 1, 3 và 7 ngày thì nhớ lâu hơn.</p>${mine(D.review).map(r => `<div class="line">${ko(r.say[0][0])}<p class="read">${sup(KP.respell(KP.pronounce(r.say[0][0])))}</p><p>${r.say[0][1]}</p>${panel(r.say[0][0], true)}</div>`).join('')}</section>` : ''}
+      <section><h2>Căn cứ của bài này</h2><p>Các điểm dưới đây đã được đối chiếu với nguồn.</p><ul class="src">${l.src.map(s => `<li><b>${s.h}</b><a href="${esc(s.u)}" target="_blank" rel="noopener">${s.t}</a></li>`).join('')}</ul></section>`,
+    finish: () => { S.daily[D.l.date] = 1; },
+    next: () => `<button class="act main" data-tab="course"><span>Học tiếp 20 bài</span></button>`,
+  });
+  function dailyHead(body) {
+    const cur = D.l && D.l.date, isToday = cur === iso(new Date());
+    return `<header class="band"><div class="wrap"><div class="top"><h1>${!cur || isToday ? 'Bài hôm nay' : `Bài ngày ${short(cur)}`}</h1>${hello()}</div>
+      ${D.days.length > 1 ? `<div class="days">${D.days.map(d => `<button data-date="${d.date}" aria-current="${d.date === cur}" class="${S.daily[d.date] ? 'done' : ''}" style="width:auto;padding:0 12px">${short(d.date)}</button>`).join('')}</div>` : ''}${body}</div></header>`;
+  }
+  const dailyView = () => (D.l ? dailyTab.view() : `${dailyHead(`<p class="ltitle">${D.err ? 'Chưa mở được bài' : 'Đang tải bài…'}</p>`)}<div class="wrap"><section>${D.err ? `<p>${D.err}</p><button class="act main" style="width:100%;margin-top:14px" data-reload><span>Thử lại</span></button><button class="act" style="width:100%;margin-top:10px" data-tab="course"><span>Học 20 bài cơ bản</span></button>` : ''}</section></div>`);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && D.loaded && D.loaded !== iso(new Date())) loadDaily(); });
+
+  const VIEWS = { daily: dailyView, me: meView, course: lessonTab.view, words, talk, sounds, quiz: quizView };
   function draw(top) {
     const days = view.querySelector('.days'), x = days ? days.scrollLeft : null;
     view.innerHTML = VIEWS[S.tab]();
-    document.querySelectorAll('nav button').forEach(b => (b.dataset.tab === S.tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+    document.querySelectorAll('nav button').forEach(b => (b.dataset.tab === ({ talk: 'words', me: 'daily' }[S.tab] || S.tab) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     const bar = view.querySelector('.days');
-    if (bar) { const c = bar.querySelector('[aria-current=true]'); bar.scrollLeft = x === null ? c.offsetLeft - bar.clientWidth / 2 + 22 : x; }
+    if (bar) { const c = bar.querySelector('[aria-current=true]') || bar.firstElementChild; bar.scrollLeft = x === null ? c.offsetLeft - bar.clientWidth / 2 + 22 : x; }
     if (top) scrollTo(0, 0);
     save();
   }
-  if (!VIEWS[S.tab]) S.tab = 'course';
+  if (!VIEWS[S.tab]) S.tab = 'daily';
 
   document.addEventListener('click', ev => {
     const b = ev.target.closest('button');
@@ -275,7 +369,11 @@
     if (d.say1) return say1(d.say1);
     if (d.copy !== undefined) return navigator.clipboard.writeText(location.href).then(() => { b.textContent = 'Đã chép liên kết'; }, () => { b.textContent = location.href; });
     SPEECH.stopAll();
-    if (lessonTab.click(d)) return save();
+    if (d.lesson) { S.lesson = +d.lesson; S.tab = 'course'; lessonTab.reset(); return draw(true); }
+    if (d.date) return openDay(d.date);
+    if (d.reload !== undefined) return loadDaily();
+    if (d.person) { S.names = readForm(); if (d.person === 'add') S.names.people.push({ r: 'dongsaeng', ko: '' }); else S.names.people.splice(+d.person, 1); return draw(false); }
+    if (d.c && (S.tab === 'daily' ? dailyTab : lessonTab).click(d)) return save();
     if (d.tab) { S.tab = d.tab; return draw(true); }
     if (d.day) { S.day = +d.day; S.at = 0; quiz = null; return draw(false); }
     if (d.go) { S.at = (S.at + +d.go + 10) % 10; return draw(true); }
@@ -292,10 +390,13 @@
     if (d.next !== undefined) { quiz.n++; quiz.pick = null; draw(false); const c = quiz.q[quiz.n]; if (c && c.ear) say1(c.a[0]); }
   });
 
+  document.addEventListener('submit', ev => { ev.preventDefault(); if (ev.target.id === 'names') saveNames(); });
+
   // Chat apps open links in their own browser, where the microphone usually fails.
   if (/FBAN|FBAV|Instagram|Zalo|KAKAOTALK|Line\//i.test(navigator.userAgent)) {
     notice.hidden = false;
     notice.innerHTML = 'Bạn đang mở trang trong ứng dụng chat. Hãy mở bằng Safari để dùng được micro.<button data-copy>Chép liên kết để dán vào Safari</button>';
   }
   draw(true);
+  loadDaily();
 }

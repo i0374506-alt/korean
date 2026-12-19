@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-19",
+  "t": "Lời chúc năm mới",
+  "hook": "Sắp hết năm rồi. Hôm nay học đúng một câu mà ai ở Hàn Quốc cũng nói vào đầu năm: 새해 복 많이 받으세요.",
+  "b": [
+    { "h": "Ghép câu chúc từ bốn mảnh", "p": "새해 là năm mới, 복 là phúc, 많이 là nhiều, 받으세요 là hãy nhận.",
+      "vn": [["Năm mới", "t"], ["hãy nhận", "v"], ["nhiều", "p"], ["phúc", "o"]],
+      "sent": [["새해", "t"], ["복", "o"], ["많이", "p"], ["받으세요", "v"]],
+      "label": { "p": "Mức độ" } },
+    { "h": "Vì sao đọc khác chữ viết?", "p": "ㄱ đứng trước ㅁ đổi thành “ng”, nên 복 nghe thành 봉. ㅎ trong 많이 biến mất. ㄷ trong 받으 nhảy sang chỗ trống phía sau.",
+      "grid": [["Viết", "Đọc"], ["복 많이", "봉 마니"], ["받으세요", "바드세요"], ["축복", "축뽁"]] },
+    { "h": "Hai câu cuối năm để nói với người thân", "play": [["올해", "năm nay"], ["내년", "năm sau"], ["고마웠어요", "đã rất biết ơn"]] }
+  ],
+  "say": [["새해 복 많이 받으세요.", "Chúc mừng năm mới."], ["올해 정말 고마웠어요.", "Năm nay thật sự cảm ơn nhé."], ["내년에도 같이 있어요.", "Năm sau cũng ở bên nhau nhé."]],
+  "role": [["A", "새해 복 많이 받으세요!", "Chúc mừng năm mới!"], ["B", "네, 새해 복 많이 받으세요.", "Vâng, chúc mừng năm mới."], ["A", "올해 정말 고마웠어요.", "Năm nay cảm ơn nhiều nhé."], ["B", "저도 고마웠어요. 내년에도 같이 있어요.", "Em cũng cảm ơn. Năm sau cũng ở bên nhau nhé."]],
+  "free": [["신년", "tân niên"], ["축복", "chúc phúc"], ["기념", "kỷ niệm"]],
+  "trap": ["새해 복 많이 있어요.", "새해 복 많이 받으세요.", "Lời chúc tiếng Hàn dùng động từ “nhận”, không dùng “có”."],
+  "q": [
+    { "k": "order", "q": "Chúc mừng năm mới.", "a": ["새해", "복", "많이", "받으세요"] },
+    { "k": "pick", "q": "복 많이 đọc như thế nào?", "o": ["봉 마니", "복 만히", "복 마니"] },
+    { "k": "ear", "o": ["올해 정말 고마웠어요.", "내년에도 같이 있어요."], "vi": ["Năm nay cảm ơn nhé.", "Năm sau cũng ở bên nhau nhé."] }
+  ],
+  "src": [
+    { "h": "ㄱ đọc thành “ng” khi đứng trước ㄴ, ㅁ", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 18", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["먹는[멍는]", "국물[궁물]"] },
+    { "h": "Âm cuối nhảy sang khi phía sau là nguyên âm", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 13", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["옷이[오시]", "있어[이써]"] },
+    { "h": "새해 nghĩa là “năm mới”", "t": "Từ điển tiếng Hàn cơ bản Hàn – Việt, mục 새해", "u": "https://krdict.korean.go.kr/vie/dicMarinerSearch/search?nation=vie&nationCode=7&ParaWordNo=&mainSearchWord=%EC%83%88%ED%95%B4", "k": ["năm mới"] },
+    { "h": "복 nghĩa là “phúc”", "t": "Từ điển tiếng Hàn cơ bản Hàn – Việt, mục 복", "u": "https://krdict.korean.go.kr/vie/dicMarinerSearch/search?nation=vie&nationCode=7&ParaWordNo=&mainSearchWord=%EB%B3%B5", "k": ["(福)", "phúc"] },
+    { "h": "축복 đọc là [축뽁], gốc Hán 祝福", "t": "Từ điển tiếng Hàn cơ bản Hàn – Việt, mục 축복", "u": "https://krdict.korean.go.kr/vie/dicMarinerSearch/search?nation=vie&nationCode=7&ParaWordNo=&mainSearchWord=%EC%B6%95%EB%B3%B5", "k": ["(祝福)", "축뽁"] },
+    { "h": "신년 gốc Hán là 新年", "t": "Từ điển tiếng Hàn cơ bản Hàn – Việt, mục 신년", "u": "https://krdict.korean.go.kr/vie/dicMarinerSearch/search?nation=vie&nationCode=7&ParaWordNo=&mainSearchWord=%EC%8B%A0%EB%85%84", "k": ["(新年)"] },
+    { "h": "기념 gốc Hán là 紀念", "t": "Từ điển tiếng Hàn cơ bản Hàn – Việt, mục 기념", "u": "https://krdict.korean.go.kr/vie/dicMarinerSearch/search?nation=vie&nationCode=7&ParaWordNo=&mainSearchWord=%EA%B8%B0%EB%85%90", "k": ["紀念", "sự kỷ niệm"] }
+  ]
+}

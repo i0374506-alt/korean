@@ -1,13 +1,11 @@
-// The "Bài học" tab: lesson page, word-order stickers, three-question quiz and role play.
-// app.js passes in the shared helpers and calls view() / click().
+// Lesson page used by both "Hôm nay" (daily files) and "Bài học" (the 20 lessons): word-order stickers, three-question quiz and role play.
+// app.js passes in the shared helpers plus what differs per tab: cur, header, after, finish, next.
 (function () {
-  const { ROLES, WEEKS, LESSONS: ALL } = window.LESSONS;
+  const { ROLES } = window.LESSONS;
   const HAN = /[가-힣]/;
-  window.COURSE_TAB = ({ S, esc, sup, ko, shuffle, panel, head, draw, icon, say }) => {
+  window.COURSE_TAB = ({ esc, sup, ko, shuffle, panel, icon, say }, { cur, header, after, finish, next }) => {
     let quiz = null, role = null;
-    const cur = () => ALL[S.lesson];
     const read = t => sup(KP.respell(KP.pronounce(t)));
-    const norm = t => t.replace(/[\s.?!,]/g, '');
 
     const tile = ([t, note]) => `<button class="play" data-say1="${esc(t)}">${ko(t)}<b>${read(t)}</b><span>${note}</span></button>`;
     const chips = (row, isKo, label) => row.map(([t, r]) => `<span class="stick ${r}">${isKo ? ko(t) : `<b>${t}</b>`}<i>${(label && label[r]) || ROLES[r]}</i></span>`).join('');
@@ -25,9 +23,9 @@
     function quizHtml() {
       const q = quiz.q[quiz.n], total = quiz.q.length;
       if (!q) {
-        const pass = quiz.right / total >= 0.6, last = S.lesson === ALL.length - 1;
-        return `<div class="res ${pass ? 'ok' : 'no'}"><b class="h">Đúng ${quiz.right}/${total} câu</b><p>${pass ? (last ? 'Chúc mừng! Bạn đã học hết 20 bài.' : 'Bạn đã xong bài này.') : 'Xem lại phần mẫu câu rồi làm lại nhé.'}</p></div>
-          <div class="panel" style="margin-top:12px"><button class="act ${pass ? '' : 'main wide'}" data-c="again"><span>Làm lại</span></button>${pass && !last ? `<button class="act main" data-lesson="${S.lesson + 1}"><span>Bài tiếp theo</span></button>` : ''}</div>`;
+        const pass = quiz.right / total >= 0.6, more = next();
+        return `<div class="res ${pass ? 'ok' : 'no'}"><b class="h">Đúng ${quiz.right}/${total} câu</b><p>${pass ? 'Bạn đã xong bài này.' : 'Xem lại phần mẫu câu rồi làm lại nhé.'}</p></div>
+          <div class="panel" style="margin-top:12px"><button class="act ${pass ? '' : 'main wide'}" data-c="again"><span>Làm lại</span></button>${pass ? more : ''}</div>`;
       }
       const done = quiz.pick !== null, good = done && quiz.good;
       let body;
@@ -46,7 +44,7 @@
     function answer(ok, pick) {
       quiz.pick = pick; quiz.good = ok;
       if (ok) quiz.right++;
-      if (quiz.n === quiz.q.length - 1 && quiz.right / quiz.q.length >= 0.6) S.done[S.lesson] = 1;
+      if (quiz.n === quiz.q.length - 1 && quiz.right / quiz.q.length >= 0.6) finish();
     }
 
     // ---- Role play: the phone reads A, the learner speaks B ----
@@ -65,22 +63,18 @@
     function rolePlay() { const l = cur().role[role.n]; if (l[0] === 'A') say(l[1]); }
 
     function view() {
-      const l = cur(), n = S.lesson, week = Math.floor(n / 5);
+      const l = cur();
       if (!quiz) startQuiz();
-      const list = WEEKS.map((w, i) => `<h3 style="margin-top:18px">Tuần ${i + 1}: ${w}</h3><ol class="list one">${ALL.slice(i * 5, i * 5 + 5).map((x, k) => { const id = i * 5 + k; return `<li><button data-lesson="${id}" aria-current="${id === n}"><span>${id + 1}. ${x.t}</span><span class="tick">${S.done[id] ? '✓' : ''}</span></button></li>`; }).join('')}</ol>`).join('');
-      return `<header class="band"><div class="wrap">${head(`Tuần ${week + 1}: ${WEEKS[week]}`, `Xong ${Object.keys(S.done).length}/${ALL.length}`)}
-        <div class="days">${ALL.map((x, i) => `<button data-lesson="${i}" aria-current="${i === n}" aria-label="Bài ${i + 1}: ${x.t}" class="${S.done[i] ? 'done' : ''}">${i + 1}</button>`).join('')}</div>
-        <p class="ltitle">${l.t}</p><p>${l.hook}</p></div></header><div class="wrap">
+      return `${header(l)}<div class="wrap">
         <section><h2>Hiểu mẫu câu</h2>${l.b.map(block).join('')}${l.trap ? `<div class="blk"><h3>Lỗi người Việt hay gặp</h3><p class="x no">✕ ${ko(l.trap[0])}</p><p class="x ok">✓ ${ko(l.trap[1])}</p><p>${l.trap[2]}</p></div>` : ''}</section>
         <section><h2>Nói theo</h2>${l.say.map(x => `<div class="line">${ko(x[0])}<p class="read">${read(x[0])}</p><p>${x[1]}</p>${panel(x[0], true)}</div>`).join('')}</section>
         ${l.role ? `<section><h2>Nhập vai</h2><div id="role">${roleHtml()}</div></section>` : ''}
-        <section><h2>Từ Hán Việt cho không</h2><p>Cùng gốc Hán nên nghe gần giống tiếng Việt.</p><div class="plays">${l.free.map(tile).join('')}</div></section>
+        <section><h2>Từ Hán Việt cho không</h2><p>Cùng gốc Hán với tiếng Việt nên dễ nhớ.</p><div class="plays">${l.free.map(tile).join('')}</div></section>
         <section><h2>Kiểm tra nhanh</h2><div id="lq">${quizHtml()}</div></section>
-        <section><h2>Tất cả bài học</h2>${list}</section></div>`;
+        ${after(l)}</div>`;
     }
     // Returns true when the click belonged to this tab.
     function click(d) {
-      if (d.lesson) { S.lesson = +d.lesson; quiz = role = null; draw(true); return true; }
       if (!d.c) return false;
       const q = quiz.q[quiz.n];
       if (d.c === 'pick') { answer(q.opts[+d.v][0] === q.ans, +d.v); }
@@ -97,6 +91,6 @@
       } else fill('lq', quizHtml());
       return true;
     }
-    return { view, click, get quiz() { return quiz; } };
+    return { view, click, reset() { quiz = role = null; } };
   };
 })();
