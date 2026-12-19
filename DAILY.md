@@ -15,7 +15,8 @@ Use `daily/2026-12-19.json` as the model. The learner is a Vietnamese beginner w
 6. Vietnamese approximations: ㅍ is never “ph”, ㅋ is never “kh”. Let the engine write the respelling; do not type it in by hand.
 7. The first option in `o` is the right answer; the page shuffles them. Korean stickers (`sent`) must end with the verb `v`.
 8. Never write a real person's name in any file. The site and repository are public. Use the sample name 란 / Lan; the page swaps in the learner's own name.
-9. Change nothing except the new lesson files and `daily/index.json`.
+9. Every lesson needs a `role` of 4 to 8 lines, at least 3 `say` sentences and exactly 3 questions: they are the learner's four daily quests.
+10. Change nothing except the new lesson files and `daily/index.json`.
 
 ## Check and publish
 `bash publish.sh "Add lessons YYYY-MM-DD to YYYY-MM-DD"` runs every test, opens the sources of every lesson from today on to look for the quoted evidence, and publishes only if everything passes.

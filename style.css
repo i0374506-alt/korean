@@ -158,3 +158,29 @@ label { display: block; font-size: 14px; font-weight: 600; margin: 10px 0 4px; }
 input, select { width: 100%; min-height: 48px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; } input:focus-visible, select:focus-visible { outline: 3px solid var(--spot); outline-offset: 1px; }
 .person { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-bottom: 8px; } .person button { min-height: 48px; padding: 0 6px; font-weight: 600; color: var(--no); } fieldset .act { width: 100%; margin-top: 10px; }
 #name-msg { min-height: 26px; margin-top: 8px; font-weight: 600; }
+
+/* Quests */
+[hidden] { display: none !important; }
+.hero { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 12px; }
+.petbtn { padding: 0; border-radius: 50%; } .pet { display: block; width: 100%; }
+.bubble { position: relative; background: var(--bg); color: var(--ink); border-radius: 14px; padding: 8px 12px; font-size: 15px; line-height: 1.4; }
+.bubble::before { content: ''; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
+.lv { margin-top: 10px; font-size: 15px; } .lv b { font-size: 19px; }
+.xp { height: 12px; border-radius: 6px; background: var(--chip); overflow: hidden; margin: 4px 0; } .xp i { display: block; height: 100%; min-width: 6px; border-radius: 6px; background: var(--btn); transition: width .5s; }
+.trail { display: flex; align-items: flex-start; justify-content: space-between; position: relative; margin: 18px 0 12px; }
+.trail::before { content: ''; position: absolute; left: 24px; right: 24px; top: 23px; border-top: 4px dotted var(--on-band); opacity: .45; }
+.trail > * { position: relative; flex: 0 1 64px; padding: 0; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.25; }
+.trail span { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 5px; border-radius: 50%; background: #ffd9c0; color: #7a3a12; } .trail svg { width: 24px; height: 24px; }
+.trail .now span { background: #fff; color: #2b1200; box-shadow: 0 0 0 4px var(--btn); } .trail .ok span { background: #1f7a4d; color: #fff; }
+.trail .chest { border-radius: 14px; } .trail .ok .chest { background: #ffd166; color: #5a3600; }
+.go { width: 100%; } .allok { font-weight: 700; } .band .ltitle { margin-top: 22px; }
+#toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 8; background: #1f7a4d; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 22px; width: max-content; max-width: 90vw; text-align: center; }
+#levelup { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgba(43, 18, 0, .6); }
+#levelup .card { position: relative; overflow: hidden; background: var(--bg); border-radius: 26px; padding: 28px 22px 22px; text-align: center; width: min(100%, 340px); } #levelup .pet { width: 170px; margin: 0 auto 14px; } #levelup h2 { font-size: 32px; margin-bottom: 6px; } #levelup .act { width: 100%; margin-top: 18px; }
+.confetti i { position: absolute; top: -14px; width: 9px; height: 14px; border-radius: 3px; background: #ff7a2f; } .confetti i:nth-child(3n) { background: #ffd166; } .confetti i:nth-child(3n+1) { background: #4fa36a; }
+@media (prefers-reduced-motion: no-preference) {
+  .hop .pet { animation: hop .5s ease; } #levelup .pet { animation: hop .6s ease 2; } .trail .now span { animation: beat 1.6s ease-in-out infinite; } .confetti i { animation: fall 1.8s linear forwards; }
+  @keyframes hop { 30% { transform: translateY(-14px) scale(1.05); } 60% { transform: scale(1.06, .94); } }
+  @keyframes beat { 50% { transform: scale(1.08); } }
+  @keyframes fall { to { transform: translateY(430px) rotate(340deg); } }
+}

@@ -3,7 +3,7 @@
 (function () {
   const { ROLES } = window.LESSONS;
   const HAN = /[가-힣]/;
-  window.COURSE_TAB = ({ esc, sup, ko, shuffle, panel, icon, say }, { cur, header, after, finish, next }) => {
+  window.COURSE_TAB = ({ esc, sup, ko, shuffle, panel, icon, say }, { cur, header, after, finish, next, roleDone = () => {} }) => {
     let quiz = null, role = null;
     const read = t => sup(KP.respell(KP.pronounce(t)));
 
@@ -57,7 +57,7 @@
         return `<div class="line ${mine ? 'b' : ''}">${mine && now ? `<p><b>Lượt của bạn:</b> ${l[2]}</p><details><summary>Xem gợi ý</summary>${text}</details>${panel(l[1], true)}` : `${text}<p>${l[2]}</p>${mine ? '' : `<button class="act" style="margin-top:10px" data-say1="${esc(l[1])}">${icon.play}<span>Nghe lại</span></button>`}`}</div>`;
       }).join('');
       const end = role.n >= r.length - 1;
-      return `${rows}<button class="act main" style="width:100%;margin-top:14px" data-c="${end ? 'rolestop' : 'rolenext'}"><span>${end ? 'Xong, làm lại từ đầu' : 'Tiếp tục'}</span></button>`;
+      return `${rows}<button class="act main" style="width:100%;margin-top:14px" data-c="${end ? 'rolestop' : 'rolenext'}"><span>${end ? 'Hoàn thành nhập vai' : 'Tiếp tục'}</span></button>`;
     }
     const fill = (id, html) => { document.getElementById(id).innerHTML = html; };
     function rolePlay() { const l = cur().role[role.n]; if (l[0] === 'A') say(l[1]); }
@@ -66,11 +66,11 @@
       const l = cur();
       if (!quiz) startQuiz();
       return `${header(l)}<div class="wrap">
-        <section><h2>Hiểu mẫu câu</h2>${l.b.map(block).join('')}${l.trap ? `<div class="blk"><h3>Lỗi người Việt hay gặp</h3><p class="x no">✕ ${ko(l.trap[0])}</p><p class="x ok">✓ ${ko(l.trap[1])}</p><p>${l.trap[2]}</p></div>` : ''}</section>
-        <section><h2>Nói theo</h2>${l.say.map(x => `<div class="line">${ko(x[0])}<p class="read">${read(x[0])}</p><p>${x[1]}</p>${panel(x[0], true)}</div>`).join('')}</section>
-        ${l.role ? `<section><h2>Nhập vai</h2><div id="role">${roleHtml()}</div></section>` : ''}
+        <section id="sec-learn"><h2>Hiểu mẫu câu</h2>${l.b.map(block).join('')}${l.trap ? `<div class="blk"><h3>Lỗi người Việt hay gặp</h3><p class="x no">✕ ${ko(l.trap[0])}</p><p class="x ok">✓ ${ko(l.trap[1])}</p><p>${l.trap[2]}</p></div>` : ''}</section>
+        <section id="sec-say"><h2>Nói theo</h2>${l.say.map(x => `<div class="line">${ko(x[0])}<p class="read">${read(x[0])}</p><p>${x[1]}</p>${panel(x[0], true)}</div>`).join('')}</section>
+        ${l.role ? `<section id="sec-role"><h2>Nhập vai</h2><div id="role">${roleHtml()}</div></section>` : ''}
         <section><h2>Từ Hán Việt cho không</h2><p>Cùng gốc Hán với tiếng Việt nên dễ nhớ.</p><div class="plays">${l.free.map(tile).join('')}</div></section>
-        <section><h2>Kiểm tra nhanh</h2><div id="lq">${quizHtml()}</div></section>
+        <section id="sec-quiz"><h2>Kiểm tra nhanh</h2><div id="lq">${quizHtml()}</div></section>
         ${after(l)}</div>`;
     }
     // Returns true when the click belonged to this tab.
@@ -85,7 +85,7 @@
       if (/^role/.test(d.c)) {
         if (d.c === 'role') role = { n: 0 };
         if (d.c === 'rolenext') role.n++;
-        if (d.c === 'rolestop') role = null;
+        if (d.c === 'rolestop') { role = null; roleDone(); }
         fill('role', roleHtml());
         if (role) rolePlay();
       } else fill('lq', quizHtml());

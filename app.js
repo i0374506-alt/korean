@@ -8,11 +8,17 @@
 
   // ---- Saved progress (this phone only) ----
   const KEY = 'tieng-han-moi-ngay';
-  const S = { tab: 'daily', day: 0, at: 0, known: {}, lesson: 0, done: {}, daily: {}, names: {} };
+  const S = { tab: 'daily', day: 0, at: 0, known: {}, lesson: 0, done: {}, daily: {}, names: {}, xp: null, quest: {}, play: {}, got: {} };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* private mode */ }
   if (!DAYS[S.day]) S.day = 0;
   if (!DAYS[S.day].w[S.at]) S.at = 0;
   if (!(S.lesson >= 0 && S.lesson < LESSONS.LESSONS.length)) S.lesson = 0;
+  ['known', 'done', 'daily', 'quest', 'play', 'got'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+  // Earlier progress counts when points are introduced.
+  if (!(S.xp >= 0) || S.xp === null) S.xp = Object.keys(S.done).length * 30 + Object.keys(S.known).length * 3 + Object.keys(S.daily).length * 30;
+  Object.keys(S.done).forEach(k => { S.got['lesson' + k] = 1; }); Object.keys(S.known).forEach(k => { S.got['word' + k] = 1; });
+  Object.keys(S.daily).forEach(k => { const q = S.quest[k] = S.quest[k] || {}; q.quiz = q.quiz || ['ok']; });
+  S.tab = 'daily'; // always open on today's lesson
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
   const knownIn = d => DAYS[d].w.filter(w => S.known[w[0]]).length;
   const lab = { i: 'ㄱ', m: 'ㅏ', f: '' };
@@ -224,8 +230,8 @@
     const p = b.closest('.panel'), out = p && p.querySelector('.out'), text = p && p.dataset.say, kindOf = b.dataset.act;
     try {
       if (kindOf === 'all') { for (const l of DAYS[S.day].d) if (!(await SPEECH.speak(l[1]))) break; return; }
-      if (kindOf === 'say') await SPEECH.speak(text);
-      if (kindOf === 'slow') await SPEECH.speak(text, 0.5);
+      if (kindOf === 'say' && await SPEECH.speak(text)) progress('listen', text);
+      if (kindOf === 'slow' && await SPEECH.speak(text, 0.5)) progress('listen', text);
       if (kindOf === 'mine') await SPEECH.playClip(text);
       if (kindOf === 'cmp') await SPEECH.compare(text);
       if (kindOf === 'rec') {
@@ -236,6 +242,7 @@
         if (clip) {
           p.querySelectorAll('[data-act=mine],[data-act=cmp]').forEach(x => { x.disabled = false; });
           out.innerHTML = message(clip.quiet ? 'Tiếng ghi quá nhỏ. Hãy nói gần micro hơn rồi ghi lại.' : 'Đã ghi xong. Bấm “So mẫu với mình” để nghe hai giọng liền nhau.' + voiceLine(clip, text));
+          if (!clip.quiet) progress('speak', text);
         }
       }
       if (kindOf === 'check') {
@@ -243,7 +250,10 @@
         out.innerHTML = '';
         const heard = await SPEECH.listen(() => face(b, true, 'Đang nghe. Hãy nói đi'));
         face(b, false);
-        out.innerHTML = verdict(KP.grade(text, heard));
+        const g = KP.grade(text, heard);
+        out.innerHTML = verdict(g);
+        if (g) progress('speak', text);
+        if (g && g.score > 0.999) once(`say${iso(new Date())}${text}`, 5, 'Phát âm đúng!');
       }
     } catch (e) {
       if (b.classList.contains('on')) face(b, false);
@@ -301,7 +311,7 @@
     header: l => { const n = S.lesson, w = Math.floor(n / 5); return `<header class="band"><div class="wrap">${head(`Tuần ${w + 1}: ${WEEKS[w]}`, `Xong ${Object.keys(S.done).length}/${ALL.length}`)}
       <div class="days">${ALL.map((x, i) => `<button data-lesson="${i}" aria-current="${i === n}" aria-label="Bài ${i + 1}: ${x.t}" class="${S.done[i] ? 'done' : ''}">${i + 1}</button>`).join('')}</div><p class="ltitle">${l.t}</p><p>${l.hook}</p></div></header>`; },
     after: () => `<section><h2>Tất cả bài học</h2>${WEEKS.map((w, i) => `<h3 style="margin-top:18px">Tuần ${i + 1}: ${w}</h3><ol class="list one">${ALL.slice(i * 5, i * 5 + 5).map((x, k) => { const id = i * 5 + k; return `<li><button data-lesson="${id}" aria-current="${id === S.lesson}"><span>${id + 1}. ${x.t}</span><span class="tick">${S.done[id] ? '✓' : ''}</span></button></li>`; }).join('')}</ol>`).join('')}</section>`,
-    finish: () => { S.done[S.lesson] = 1; },
+    finish: () => { S.done[S.lesson] = 1; once('lesson' + S.lesson, 30); },
     next: () => (S.lesson < ALL.length - 1 ? `<button class="act main" data-lesson="${S.lesson + 1}"><span>Bài tiếp theo</span></button>` : ''),
   });
 
@@ -335,19 +345,73 @@
   }
   const dailyTab = COURSE_TAB(tools, {
     cur: () => mine(D.l),
-    header: l => dailyHead(`<p class="ltitle">${l.t}</p><p>${l.hook}</p>`),
+    header: l => dailyHead(`<p class="ltitle">${l.t}</p><p>${l.hook}</p>`, `<div id="quest">${questHtml()}</div>`),
     after: l => `${D.review.length ? `<section><h2>Ôn lại bài cũ</h2><p>Gặp lại sau 1, 3 và 7 ngày thì nhớ lâu hơn.</p>${mine(D.review).map(r => `<div class="line">${ko(r.say[0][0])}<p class="read">${sup(KP.respell(KP.pronounce(r.say[0][0])))}</p><p>${r.say[0][1]}</p>${panel(r.say[0][0], true)}</div>`).join('')}</section>` : ''}
       <section><h2>Căn cứ của bài này</h2><p>Các điểm dưới đây đã được đối chiếu với nguồn.</p><ul class="src">${l.src.map(s => `<li><b>${s.h}</b><a href="${esc(s.u)}" target="_blank" rel="noopener">${s.t}</a></li>`).join('')}</ul></section>`,
-    finish: () => { S.daily[D.l.date] = 1; },
+    finish: () => { S.daily[D.l.date] = 1; progress('quiz', 'ok'); },
+    roleDone: () => progress('role', 'ok'),
     next: () => `<button class="act main" data-tab="course"><span>Học tiếp 20 bài</span></button>`,
   });
-  function dailyHead(body) {
+  // ---- Points, quests and levels ----
+  let toastTimer = 0, mood = '';
+  const toast = document.getElementById('toast'), dialog = document.getElementById('levelup');
+  function gain(n, why) {
+    const was = QUEST.level(S.xp).n;
+    S.xp += n;
+    const now = QUEST.level(S.xp).n;
+    toast.textContent = `+${n} điểm · ${why}`; toast.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+    if (now > was) levelUp(was, now);
+    save();
+  }
+  function levelUp(was, now) {
+    const grew = QUEST.stage(now) > QUEST.stage(was);
+    dialog.innerHTML = `<div class="card"><div class="confetti" aria-hidden="true">${Array.from({ length: 14 }, (x, i) => `<i style="left:${(i * 37) % 97}%;animation-delay:${(i % 7) * 0.12}s"></i>`).join('')}</div>${QUEST.art(now)}<h2 id="lv-t">Lên cấp ${now}!</h2><p>${grew ? `Mình đã lớn thành <b>${QUEST.title(now)}</b> rồi!` : 'Mình khỏe hơn rồi. Cùng lớn tiếp nhé!'}</p><button class="act main" data-close><span>Học tiếp</span></button></div>`;
+    dialog.hidden = false;
+    dialog.querySelector('button').focus({ preventScroll: true });
+  }
+  const once = (id, n, why = id.startsWith('word') ? 'Thuộc thêm một từ' : 'Xong một bài học') => { if (!S.got[id]) { S.got[id] = 1; gain(n, why); } };
+  const questsOf = l => Object.keys(QUEST.QUESTS).filter(k => k !== 'role' || l.role);
+  const state = date => S.quest[date] || {};
+  const isDone = (date, k) => (state(date)[k] || []).length >= QUEST.QUESTS[k].goal;
+  // what = the sentence practised, so repeating one sentence does not finish a quest.
+  function progress(k, what) {
+    if (S.tab !== 'daily' || !D.l) return;
+    const date = D.l.date, q = S.quest[date] = S.quest[date] || {}, list = q[k] = q[k] || [];
+    if (isDone(date, k) || list.includes(what)) return;
+    list.push(what);
+    if (isDone(date, k)) {
+      const all = questsOf(D.l).every(x => isDone(date, x));
+      if (all) { q.all = 1; S.play[iso(new Date())] = 1; }
+      gain(QUEST.QUESTS[k].xp + (all ? QUEST.CHEST : 0), all ? 'Mở được rương quà!' : `Xong nhiệm vụ ${QUEST.QUESTS[k].n}`);
+    }
+    mood = ''; save(); paintQuest();
+  }
+  function paintQuest() { const e = document.getElementById('quest'); if (e) e.innerHTML = questHtml(); }
+  function questHtml() {
+    const l = D.l, lv = QUEST.level(S.xp), ks = questsOf(l), next = ks.find(k => !isDone(l.date, k)), run = QUEST.streak(S.play, iso(new Date()));
+    const n = myName(), who = n ? ` ${esc(n.vi || n.ko)}` : '', done = ks.filter(k => isDone(l.date, k)).length;
+    const line = mood || (!next ? `Giỏi quá${who}! Hôm nay mình no nê rồi.` : done ? `Còn ${ks.length - done} nhiệm vụ nữa là mở được rương!` : `Chào${who}! Cùng làm nhiệm vụ để mình lớn nhé.`);
+    const q = next && QUEST.QUESTS[next], have = next ? (state(l.date)[next] || []).length : 0;
+    return `<div class="hero"><button class="petbtn" data-pet aria-label="Chạm vào bạn hồng để nghe lời cổ vũ">${QUEST.art(lv.n)}</button><div><p class="bubble">${line}</p>
+        <p class="lv"><b>Cấp ${lv.n}</b> ${QUEST.title(lv.n)}</p><div class="xp" role="progressbar" aria-label="Điểm kinh nghiệm" aria-valuemin="0" aria-valuemax="${lv.size}" aria-valuenow="${lv.into}"><i style="width:${(lv.into / lv.size) * 100}%"></i></div>
+        <p class="small">${lv.into}/${lv.size} điểm${run ? ` · Chuỗi ${run} ngày` : ''}</p></div></div>
+      <div class="trail">${ks.map(k => `<button data-go-to="${QUEST.QUESTS[k].to}" class="${isDone(l.date, k) ? 'ok' : k === next ? 'now' : ''}" aria-label="${QUEST.QUESTS[k].n}${isDone(l.date, k) ? ', đã xong' : ''}"><span>${QUEST.icon(isDone(l.date, k) ? 'done' : k)}</span>${QUEST.QUESTS[k].n}</button>`).join('')}<div class="${next ? '' : 'ok'}"><span class="chest">${QUEST.icon('chest')}</span>Rương</div></div>
+      ${next ? `<button class="act main go" data-go-to="${q.to}"><span>${q.todo}${q.goal > 1 ? ` (${have}/${q.goal})` : ''} · +${q.xp}</span></button>` : '<p class="allok">Đã xong mọi nhiệm vụ. Ngày mai có bài mới nhé!</p>'}`;
+  }
+  const CHEERS = [['파이팅!', 'Cố lên!'], ['잘했어요!', 'Làm tốt lắm!'], ['최고예요!', 'Tuyệt nhất!'], ['할 수 있어요!', 'Bạn làm được mà!']];
+  function dailyHead(body, quest = '') {
     const cur = D.l && D.l.date, isToday = cur === iso(new Date());
     return `<header class="band"><div class="wrap"><div class="top"><h1>${!cur || isToday ? 'Bài hôm nay' : `Bài ngày ${short(cur)}`}</h1>${hello()}</div>
-      ${D.days.length > 1 ? `<div class="days">${D.days.map(d => `<button data-date="${d.date}" aria-current="${d.date === cur}" class="${S.daily[d.date] ? 'done' : ''}" style="width:auto;padding:0 12px">${short(d.date)}</button>`).join('')}</div>` : ''}${body}</div></header>`;
+      ${D.days.length > 1 ? `<div class="days">${D.days.map(d => `<button data-date="${d.date}" aria-current="${d.date === cur}" class="${S.daily[d.date] ? 'done' : ''}" style="width:auto;padding:0 12px">${short(d.date)}</button>`).join('')}</div>` : ''}${quest}${body}</div></header>`;
   }
   const dailyView = () => (D.l ? dailyTab.view() : `${dailyHead(`<p class="ltitle">${D.err ? 'Chưa mở được bài' : 'Đang tải bài…'}</p>`)}<div class="wrap"><section>${D.err ? `<p>${D.err}</p><button class="act main" style="width:100%;margin-top:14px" data-reload><span>Thử lại</span></button><button class="act" style="width:100%;margin-top:10px" data-tab="course"><span>Học 20 bài cơ bản</span></button>` : ''}</section></div>`);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && D.loaded && D.loaded !== iso(new Date())) loadDaily(); });
+  // Coming back on a new day, or after half an hour away, also starts at today's lesson.
+  let left = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { left = Date.now(); return; }
+    if ((D.loaded && D.loaded !== iso(new Date())) || (left && Date.now() - left > 30 * 60 * 1000)) { S.tab = 'daily'; loadDaily(); }
+  });
 
   const VIEWS = { daily: dailyView, me: meView, course: lessonTab.view, words, talk, sounds, quiz: quizView };
   function draw(top) {
@@ -359,14 +423,17 @@
     if (top) scrollTo(0, 0);
     save();
   }
-  if (!VIEWS[S.tab]) S.tab = 'daily';
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !dialog.hidden) { dialog.hidden = true; dialog.innerHTML = ''; } });
 
   document.addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b || b.disabled) return;
     const d = b.dataset;
     if (d.act) return act(b);
-    if (d.say1) return say1(d.say1);
+    if (d.close !== undefined) { dialog.hidden = true; dialog.innerHTML = ''; return; }
+    if (d.goTo) { const e = document.getElementById(d.goTo); if (e) e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+    if (d.pet !== undefined) { const c = CHEERS[Math.floor(Math.random() * CHEERS.length)]; mood = `${ko(c[0])} ${c[1]}`; paintQuest(); view.querySelector('.petbtn').classList.add('hop'); return say1(c[0]); }
+    if (d.say1) return say1(d.say1).then(ok => { if (ok === true) progress('listen', d.say1); });
     if (d.copy !== undefined) return navigator.clipboard.writeText(location.href).then(() => { b.textContent = 'Đã chép liên kết'; }, () => { b.textContent = location.href; });
     SPEECH.stopAll();
     if (d.lesson) { S.lesson = +d.lesson; S.tab = 'course'; lessonTab.reset(); return draw(true); }
@@ -380,7 +447,7 @@
     if (d.at) { S.at = +d.at; return draw(true); }
     if (d.known) {
       if (S.known[d.known]) { delete S.known[d.known]; return draw(false); }
-      S.known[d.known] = 1;
+      S.known[d.known] = 1; once('word' + d.known, 3);
       if (S.at < 9) { S.at++; return draw(true); }
       return draw(false);
     }
