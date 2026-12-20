@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-25",
+  "t": "Giáng sinh và câu “vì… nên…”",
+  "hook": "메리 크리스마스! Giáng sinh là ngày lễ ở Hàn Quốc, còn có tên là 성탄절. Hôm nay bạn học cách nói lý do: vì tuyết rơi nên lạnh.",
+  "b": [
+    { "h": "Lời chúc và câu nói về tuyết", "play": [["메리 크리스마스!", "Giáng sinh vui vẻ!"], ["성탄절", "lễ Giáng sinh"], ["눈이 와요.", "Tuyết rơi. (nghĩa đen: tuyết đến)"]] },
+    { "h": "Bỏ 요, thêm 서 là thành lý do", "p": "Lấy dạng hiện tại bạn đã biết, đổi 요 thành 서. Lý do luôn đứng trước, kết quả đứng sau.", "grid": [["Hiện tại", "Vì…"], ["눈이 와요", "눈이 와서"], ["추워요", "추워서"], ["피곤해요", "피곤해서"], ["시간이 없어요", "시간이 없어서"]] },
+    { "h": "Ghép câu có lý do", "vn": [["Vì lạnh nên", "s"], ["tôi nghỉ", "v"], ["ở nhà", "p"]], "sent": [["추워서", "s"], ["집에서", "p"], ["쉬어요", "v"]], "label": { "s": "Lý do" } },
+    { "h": "Cách đọc", "p": "없 có hai âm cuối. Khi phía sau là chỗ trống, âm ㅅ nhảy sang và đọc căng.", "grid": [["Viết", "Đọc"], ["눈이 와서", "누니 와서"], ["없어서", "업써서"], ["성탄절이에요", "성탄저리에요"]] }
+  ],
+  "say": [["메리 크리스마스!", "Giáng sinh vui vẻ!"], ["눈이 와서 추워요.", "Vì tuyết rơi nên lạnh."], ["추워서 집에서 쉬어요.", "Vì lạnh nên tôi nghỉ ở nhà."]],
+  "role": [
+    ["A", "메리 크리스마스!", "Giáng sinh vui vẻ!"],
+    ["B", "메리 크리스마스! 지금 뭐 해요?", "Giáng sinh vui vẻ! Bạn đang làm gì?"],
+    ["A", "추워서 집에서 쉬어요.", "Vì lạnh nên tôi nghỉ ở nhà."],
+    ["B", "여기는 눈이 와요. 정말 예뻐요.", "Ở đây tuyết rơi. Đẹp lắm."],
+    ["A", "저도 눈을 보고 싶어요.", "Tôi cũng muốn ngắm tuyết."],
+    ["B", "그럼 내일 같이 커피 마셔요.", "Vậy ngày mai cùng uống cà phê nhé."]
+  ],
+  "free": [["이유", "lý do"], ["천사", "thiên sứ"], ["가정", "gia đình"]],
+  "trap": ["눈이 왔어서 추워요.", "눈이 와서 추워요.", "Trong tiếng Hàn chuẩn, trước 서 không dùng dạng quá khứ, kể cả khi kể chuyện đã qua."],
+  "q": [
+    { "k": "order", "q": "Vì lạnh nên tôi nghỉ ở nhà.", "a": ["추워서", "집에서", "쉬어요"] },
+    { "k": "pick", "q": "“Vì mệt” nói thế nào?", "o": ["피곤해서", "피곤해요", "피곤했어요"] },
+    { "k": "ear", "o": ["눈이 와서 추워요.", "눈이 와요. 예뻐요."], "vi": ["Vì tuyết rơi nên lạnh.", "Tuyết rơi. Đẹp quá."] }
+  ],
+  "src": [
+    { "h": "Khi có hai âm cuối, âm thứ hai nhảy sang; ㅅ đọc căng", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 14", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["앉아[안자]", "값을[갑쓸]"] },
+    { "h": "Giáng sinh là ngày lễ ở Hàn Quốc, còn gọi là 성탄절", "t": "Wikipedia tiếng Anh, bài Public holidays in South Korea", "u": "https://en.wikipedia.org/wiki/Public_holidays_in_South_Korea", "k": ["크리스마스/성탄절", "December 25"] },
+    { "h": "메리 크리스마스 là lời chúc Giáng sinh", "t": "Wiktionary tiếng Anh, mục 크리스마스", "u": "https://en.wiktionary.org/wiki/%ED%81%AC%EB%A6%AC%EC%8A%A4%EB%A7%88%EC%8A%A4", "k": ["Christmas", "메리 크리스마스"] },
+    { "h": "눈이 오다 nghĩa là tuyết rơi", "t": "Wiktionary tiếng Anh, mục 눈", "u": "https://en.wiktionary.org/wiki/%EB%88%88", "k": ["to snow"] },
+    { "h": "어서 nói lý do, không đi với đuôi quá khứ", "t": "Wiktionary tiếng Anh, mục -어서", "u": "https://en.wiktionary.org/wiki/-%EC%96%B4%EC%84%9C", "k": ["the first clause is the cause or reason to the second clause", "cannot be used with the tense markers"] },
+    { "h": "이유 gốc Hán là 理由", "t": "Wiktionary tiếng Anh, mục 이유", "u": "https://en.wiktionary.org/wiki/%EC%9D%B4%EC%9C%A0", "k": ["理由", "reason; cause"] },
+    { "h": "천사 gốc Hán là 天使", "t": "Wiktionary tiếng Anh, mục 천사", "u": "https://en.wiktionary.org/wiki/%EC%B2%9C%EC%82%AC", "k": ["天使", "angel"] },
+    { "h": "가정 gốc Hán là 家庭", "t": "Wiktionary tiếng Anh, mục 가정", "u": "https://en.wiktionary.org/wiki/%EA%B0%80%EC%A0%95", "k": ["家庭", "family; household"] }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-24",
+  "t": "Gọi điện rủ đi chơi",
+  "hook": "Tối nay là đêm trước Giáng sinh. Hãy gọi điện cho một người bạn và rủ đi xem phim, chỉ bằng một đuôi câu mới: 을래요.",
+  "b": [
+    { "h": "Mở đầu cuộc gọi", "play": [["여보세요?", "a lô?"], ["약속", "cuộc hẹn, lời hứa"], ["약속 있어요?", "Bạn có hẹn chưa?"], ["좋아요!", "Hay đấy, được chứ!"]] },
+    { "h": "Đuôi 을래요? để hỏi “bạn có muốn… không?”", "p": "Gốc động từ không có âm cuối thì thêm ㄹ래요. Có âm cuối thì thêm 을래요. Cách chọn giống hệt ㄹ 거예요 và 을 거예요.", "grid": [["Từ điển", "Khi rủ"], ["보다", "볼래요?"], ["가다", "갈래요?"], ["만나다", "만날래요?"], ["먹다", "먹을래요?"]] },
+    { "h": "Ghép thành câu rủ", "vn": [["Hôm nay", "t"], ["cùng", "p"], ["xem", "v"], ["phim", "o"]], "sent": [["오늘", "t"], ["같이", "p"], ["영화", "o"], ["볼래요?", "v"]], "label": { "p": "Cách làm" } },
+    { "h": "Cách đọc", "p": "ㅌ đứng trước 이 đổi thành ㅊ, nên 같이 nghe thành 가치.", "grid": [["Viết", "Đọc"], ["같이", "가치"], ["약속", "약쏙"], ["먹을래요", "머글래요"]] }
+  ],
+  "say": [["여보세요?", "A lô?"], ["오늘 저녁에 약속 있어요?", "Tối nay bạn có hẹn chưa?"], ["같이 영화 볼래요?", "Bạn có muốn cùng xem phim không?"], ["좋아요. 몇 시에 만나요?", "Được chứ. Mấy giờ gặp nhau?"]],
+  "role": [
+    ["A", "여보세요?", "A lô?"],
+    ["B", "여보세요. 저는 란이에요.", "A lô. Tôi là Lan đây."],
+    ["A", "네, 안녕하세요!", "Vâng, chào bạn!"],
+    ["B", "오늘 저녁에 약속 있어요?", "Tối nay bạn có hẹn chưa?"],
+    ["A", "아니요, 없어요.", "Chưa, tôi không có hẹn."],
+    ["B", "그럼 같이 영화 볼래요?", "Vậy mình cùng xem phim nhé?"],
+    ["A", "좋아요! 몇 시에 만나요?", "Được chứ! Mấy giờ gặp nhau?"],
+    ["B", "일곱 시에 만나요.", "Gặp nhau lúc 7 giờ nhé."]
+  ],
+  "free": [["전화", "điện thoại"], ["연락", "liên lạc"], ["동행", "đồng hành"]],
+  "trap": ["저녁 먹래요?", "저녁 먹을래요?", "먹 có âm cuối ㄱ nên phải thêm 을래요, không chỉ 래요."],
+  "q": [
+    { "k": "order", "q": "Hôm nay cùng xem phim không?", "a": ["오늘", "같이", "영화", "볼래요"] },
+    { "k": "pick", "q": "Nhấc điện thoại lên, bạn nói gì trước?", "o": ["여보세요?", "잘 자요.", "안녕히 가세요."] },
+    { "k": "ear", "o": ["같이 밥 먹을래요?", "같이 영화 볼래요?"], "vi": ["Cùng ăn cơm không?", "Cùng xem phim không?"] }
+  ],
+  "src": [
+    { "h": "ㄷ, ㅌ đứng trước 이 đổi thành ㅈ, ㅊ", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 17", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["굳이[구지]", "밭이[바치]"] },
+    { "h": "Sau âm cuối ㄱ, chữ sau đọc căng", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 23", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["국밥[국빱]"] },
+    { "h": "여보세요 là câu mở đầu khi nghe hoặc gọi điện thoại", "t": "Wiktionary tiếng Anh, mục 여보세요", "u": "https://en.wiktionary.org/wiki/%EC%97%AC%EB%B3%B4%EC%84%B8%EC%9A%94", "k": ["when asking or answering the telephone"] },
+    { "h": "약속 là lời hứa hoặc cuộc hẹn, đọc là [약쏙]", "t": "Wiktionary tiếng Anh, mục 약속", "u": "https://en.wiktionary.org/wiki/%EC%95%BD%EC%86%8D", "k": ["[약쏙]", "promise", "appointment"] },
+    { "h": "을래요 dùng để hỏi ý muốn của người nghe; không có âm cuối thì dùng ㄹ래요", "t": "Wiktionary tiếng Anh, mục -을래", "u": "https://en.wiktionary.org/wiki/-%EC%9D%84%EB%9E%98", "k": ["Used to ask about the intention of the listener", "after vowel or ㄹ (l)-final stems"] },
+    { "h": "전화 gốc Hán là 電話", "t": "Wiktionary tiếng Anh, mục 전화", "u": "https://en.wiktionary.org/wiki/%EC%A0%84%ED%99%94", "k": ["電話", "telephone"] },
+    { "h": "연락 gốc Hán là 連絡", "t": "Wiktionary tiếng Anh, mục 연락", "u": "https://en.wiktionary.org/wiki/%EC%97%B0%EB%9D%BD", "k": ["連絡"] },
+    { "h": "동행 gốc Hán là 同行", "t": "Wiktionary tiếng Anh, mục 동행", "u": "https://en.wiktionary.org/wiki/%EB%8F%99%ED%96%89", "k": ["同行", "going together"] }
+  ]
+}

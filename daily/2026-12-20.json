@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-20",
+  "t": "Hôm nay là ngày mấy?",
+  "hook": "Tiếng Việt nói “ngày 20 tháng 12”. Tiếng Hàn nói ngược lại: tháng trước, ngày sau. Hôm nay bạn sẽ nói được ngày hôm nay và ngày sinh nhật.",
+  "b": [
+    { "h": "Tháng trước, ngày sau", "p": "월 là tháng, 일 là ngày. Cả hai đều đi với số Hán Hàn mà bạn đã học.", "vn": [["Hôm nay", "t"], ["là", "v"], ["ngày 20", "o"], ["tháng 12", "p"]], "sent": [["오늘은", "t"], ["십이월", "p"], ["이십일", "o"], ["이에요", "v"]], "label": { "p": "Tháng", "o": "Ngày" } },
+    { "h": "Đọc liền thành một hơi", "p": "Âm cuối nhảy sang chỗ trống phía sau. Riêng tháng 6 và tháng 10 bỏ hẳn âm cuối của số: 유월, 시월.", "grid": [["Viết", "Đọc"], ["십이월", "시비월"], ["이십일", "이시빌"], ["며칠이에요", "며치리에요"], ["유월", "유월"], ["시월", "시월"]] },
+    { "h": "Hai từ để hỏi", "play": [["며칠", "ngày mấy"], ["언제", "khi nào"], ["생일이 언제예요?", "Sinh nhật bạn là khi nào?"]] }
+  ],
+  "say": [["오늘 며칠이에요?", "Hôm nay là ngày mấy?"], ["오늘은 십이월 이십일이에요.", "Hôm nay là ngày 20 tháng 12."], ["생일이 언제예요?", "Sinh nhật bạn là khi nào?"]],
+  "role": [
+    ["A", "오늘 며칠이에요?", "Hôm nay là ngày mấy?"],
+    ["B", "십이월 이십일이에요.", "Ngày 20 tháng 12."],
+    ["A", "생일이 언제예요?", "Sinh nhật bạn là khi nào?"],
+    ["B", "제 생일은 유월 오일이에요.", "Sinh nhật tôi là ngày 5 tháng 6."],
+    ["A", "저는 시월 이일이에요.", "Còn tôi là ngày 2 tháng 10."],
+    ["B", "그럼 시월에 같이 밥 먹어요.", "Vậy tháng 10 mình cùng đi ăn nhé."]
+  ],
+  "free": [["생일", "sinh nhật"], ["시대", "thời đại"], ["세기", "thế kỷ"]],
+  "trap": ["오늘은 십이월 이십이에요.", "오늘은 십이월 이십일이에요.", "Sau số phải có 일 (ngày). Thiếu 일 thì người nghe chỉ thấy số 20."],
+  "q": [
+    { "k": "order", "q": "Hôm nay là ngày 20 tháng 12.", "a": ["오늘은", "십이월", "이십일", "이에요"] },
+    { "k": "pick", "q": "Tháng 6 nói thế nào?", "o": ["유월", "육월", "시월"] },
+    { "k": "ear", "o": ["오늘 며칠이에요?", "생일이 언제예요?"], "vi": ["Hôm nay là ngày mấy?", "Sinh nhật bạn là khi nào?"] }
+  ],
+  "src": [
+    { "h": "Âm cuối nhảy sang khi phía sau là nguyên âm", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 13", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["옷이[오시]", "있어[이써]"] },
+    { "h": "십이월 là tháng 12, đọc là [시비월]", "t": "Wiktionary tiếng Anh, mục 십이월", "u": "https://en.wiktionary.org/wiki/%EC%8B%AD%EC%9D%B4%EC%9B%94", "k": ["十二月", "December", "[시비월]"] },
+    { "h": "Tháng 6 là 유월", "t": "Wiktionary tiếng Anh, mục 유월", "u": "https://en.wiktionary.org/wiki/%EC%9C%A0%EC%9B%94", "k": ["六月", "June", "[유월]"] },
+    { "h": "Tháng 10 là 시월", "t": "Wiktionary tiếng Anh, mục 시월", "u": "https://en.wiktionary.org/wiki/%EC%8B%9C%EC%9B%94", "k": ["十月", "October", "[시월]"] },
+    { "h": "며칠 dùng để hỏi ngày mấy", "t": "Wiktionary tiếng Anh, mục 며칠", "u": "https://en.wiktionary.org/wiki/%EB%A9%B0%EC%B9%A0", "k": ["what date?"] },
+    { "h": "언제 nghĩa là “khi nào”", "t": "Wiktionary tiếng Anh, mục 언제", "u": "https://en.wiktionary.org/wiki/%EC%96%B8%EC%A0%9C", "k": ["(eonje) when"] },
+    { "h": "생일 là sinh nhật, gốc Hán 生日; 日 là “ngày”", "t": "Wiktionary tiếng Anh, mục 생일", "u": "https://en.wiktionary.org/wiki/%EC%83%9D%EC%9D%BC", "k": ["生日", "birthday", "日 (“day”)"] },
+    { "h": "시대 gốc Hán là 時代", "t": "Wiktionary tiếng Anh, mục 시대", "u": "https://en.wiktionary.org/wiki/%EC%8B%9C%EB%8C%80", "k": ["時代", "historical age or period"] },
+    { "h": "세기 gốc Hán là 世紀", "t": "Wiktionary tiếng Anh, mục 세기", "u": "https://en.wiktionary.org/wiki/%EC%84%B8%EA%B8%B0", "k": ["世紀", "century"] }
+  ]
+}

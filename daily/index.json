@@ -1,1 +1,10 @@
-{ "days": [{ "date": "2026-12-19", "t": "Lời chúc năm mới" }] }
+{ "days": [
+  { "date": "2026-12-26", "t": "Nhập vai: kể chuyện tuần Giáng sinh" },
+  { "date": "2026-12-25", "t": "Giáng sinh và câu “vì… nên…”" },
+  { "date": "2026-12-24", "t": "Gọi điện rủ đi chơi" },
+  { "date": "2026-12-23", "t": "Mua quà tặng bạn" },
+  { "date": "2026-12-22", "t": "Đông chí và cháo đậu đỏ" },
+  { "date": "2026-12-21", "t": "Các ngày trong tuần" },
+  { "date": "2026-12-20", "t": "Hôm nay là ngày mấy?" },
+  { "date": "2026-12-19", "t": "Lời chúc năm mới" }
+] }

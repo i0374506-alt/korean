@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-23",
+  "t": "Mua quà tặng bạn",
+  "hook": "Sắp đến Giáng sinh rồi. Hôm nay bạn đi mua một chiếc khăn quàng và nói được “tặng cho ai”.",
+  "b": [
+    { "h": "Dán 한테 sau người nhận", "p": "한테 giống “cho” trong tiếng Việt, nhưng đứng sau tên người. Khi nói với người lớn tuổi một cách kính trọng, người Hàn thay 한테 bằng 께.", "vn": [["Tôi", "s"], ["tặng", "v"], ["bạn tôi", "p"], ["quà", "o"]], "sent": [["저는", "s"], ["친구한테", "p"], ["선물을", "o"], ["줘요", "v"]], "label": { "p": "Người nhận" } },
+    { "h": "Mua và tặng trong ba thì", "grid": [["Từ điển", "Hiện tại", "Đã", "Sẽ"], ["사다 (mua)", "사요", "샀어요", "살 거예요"], ["주다 (cho, tặng)", "줘요", "줬어요", "줄 거예요"]] },
+    { "h": "Cách đọc", "grid": [["Viết", "Đọc"], ["선물을", "선무를"], ["목도리", "목또리"], ["줄 거예요", "줄 꺼예요"]] }
+  ],
+  "say": [["선물을 사고 싶어요.", "Tôi muốn mua quà."], ["이 목도리 얼마예요?", "Khăn quàng này bao nhiêu tiền?"], ["친구한테 선물을 줄 거예요.", "Tôi sẽ tặng quà cho bạn tôi."]],
+  "role": [
+    ["A", "어서 오세요. 누구 선물이에요?", "Mời vào. Quà cho ai vậy ạ?"],
+    ["B", "친구 선물이에요. 목도리를 사고 싶어요.", "Quà cho bạn tôi. Tôi muốn mua khăn quàng."],
+    ["A", "이 목도리가 정말 예뻐요.", "Chiếc khăn này đẹp lắm."],
+    ["B", "네, 예뻐요. 얼마예요?", "Vâng, đẹp thật. Bao nhiêu tiền ạ?"],
+    ["A", "이만 원이에요.", "20.000 won ạ."],
+    ["B", "하나 주세요.", "Cho tôi một cái."]
+  ],
+  "free": [["감사", "cảm tạ"], ["광고", "quảng cáo"], ["수량", "số lượng"]],
+  "trap": ["회사한테 가요.", "회사에 가요.", "한테 chỉ đi sau người hoặc con vật. Nơi chốn thì dùng 에."],
+  "q": [
+    { "k": "order", "q": "Tôi tặng quà cho bạn tôi.", "a": ["저는", "친구한테", "선물을", "줘요"] },
+    { "k": "pick", "q": "Tôi tặng quà cho em tôi: 동생… 선물을 줘요", "o": ["한테", "에서", "를"] },
+    { "k": "ear", "o": ["선물을 살 거예요.", "선물을 줄 거예요."], "vi": ["Tôi sẽ mua quà.", "Tôi sẽ tặng quà."] }
+  ],
+  "src": [
+    { "h": "Sau đuôi ㄹ, chữ ㄱ đọc căng", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 27", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["할 것을[할꺼슬]", "할 수는[할쑤는]"] },
+    { "h": "Sau âm cuối ㄱ, chữ sau đọc căng", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 23", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["국밥[국빱]"] },
+    { "h": "선물 nghĩa là món quà", "t": "Wiktionary tiếng Anh, mục 선물", "u": "https://en.wiktionary.org/wiki/%EC%84%A0%EB%AC%BC", "k": ["gift; present"] },
+    { "h": "목도리 là khăn quàng, đọc là [목또리]", "t": "Wiktionary tiếng Anh, mục 목도리", "u": "https://en.wiktionary.org/wiki/%EB%AA%A9%EB%8F%84%EB%A6%AC", "k": ["scarf", "[목또리]"] },
+    { "h": "한테 đi sau người hoặc con vật; 께 là dạng kính trọng", "t": "Wiktionary tiếng Anh, mục -한테", "u": "https://en.wiktionary.org/wiki/-%ED%95%9C%ED%85%8C", "k": ["animate referents only", "-께 (-kke) (honorific)", "친구한테 생일 선물을"] },
+    { "h": "감사 gốc Hán là 感謝", "t": "Wiktionary tiếng Anh, mục 감사", "u": "https://en.wiktionary.org/wiki/%EA%B0%90%EC%82%AC", "k": ["感謝", "gratitude; thanks"] },
+    { "h": "광고 gốc Hán là 廣告", "t": "Wiktionary tiếng Anh, mục 광고", "u": "https://en.wiktionary.org/wiki/%EA%B4%91%EA%B3%A0", "k": ["廣告", "advertisement"] },
+    { "h": "수량 gốc Hán là 數量", "t": "Wiktionary tiếng Anh, mục 수량", "u": "https://en.wiktionary.org/wiki/%EC%88%98%EB%9F%89", "k": ["數量", "amount, quantity"] }
+  ]
+}

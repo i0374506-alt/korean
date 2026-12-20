@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-26",
+  "t": "Nhập vai: kể chuyện tuần Giáng sinh",
+  "hook": "Hôm nay không có từ mới. Bạn gặp lại một người bạn và dùng cả sáu mẫu câu của tuần này trong một cuộc trò chuyện.",
+  "b": [
+    { "h": "Sáu mẫu câu của tuần", "p": "Bấm từng câu tiếng Hàn để nghe, rồi thử nói lại mà không nhìn.", "grid": [["Để nói", "Câu mẫu"], ["Ngày tháng", "십이월 이십육일이에요"], ["Vào thứ mấy", "금요일에 쉬었어요"], ["Muốn", "팥죽을 먹고 싶어요"], ["Tặng cho ai", "친구한테 선물을 줬어요"], ["Rủ", "같이 영화 볼래요?"], ["Lý do", "눈이 와서 추워요"]] },
+    { "h": "Câu dài nhất tuần này", "p": "Thời gian, lý do, nơi chốn, rồi mới đến động từ.", "vn": [["Hôm qua", "t"], ["vì lạnh nên", "s"], ["tôi nghỉ", "v"], ["ở nhà", "p"]], "sent": [["어제", "t"], ["추워서", "s"], ["집에서", "p"], ["쉬었어요", "v"]], "label": { "s": "Lý do" } },
+    { "h": "Đọc lại bốn chỗ dễ quên", "grid": [["Viết", "Đọc"], ["금요일에", "그묘이레"], ["먹고 싶어요", "먹꼬 시퍼요"], ["같이", "가치"], ["없어서", "업써서"]] }
+  ],
+  "say": [["어제 추워서 집에서 쉬었어요.", "Hôm qua vì lạnh nên tôi nghỉ ở nhà."], ["친구한테 목도리를 줬어요.", "Tôi đã tặng bạn tôi khăn quàng."], ["일요일에 같이 팥죽 먹을래요?", "Chủ nhật cùng ăn cháo đậu đỏ không?"]],
+  "role": [
+    ["A", "크리스마스에 뭐 했어요?", "Giáng sinh bạn đã làm gì?"],
+    ["B", "추워서 집에서 쉬었어요.", "Vì lạnh nên tôi nghỉ ở nhà."],
+    ["A", "선물도 샀어요?", "Bạn có mua quà không?"],
+    ["B", "네, 친구한테 목도리를 줬어요.", "Có, tôi đã tặng bạn tôi khăn quàng."],
+    ["A", "저는 팥죽을 먹고 싶어요.", "Tôi muốn ăn cháo đậu đỏ."],
+    ["B", "그럼 일요일에 같이 먹을래요?", "Vậy chủ nhật mình cùng ăn nhé?"],
+    ["A", "좋아요. 몇 시에 만나요?", "Được chứ. Mấy giờ gặp nhau?"],
+    ["B", "열두 시에 만나요.", "Gặp nhau lúc 12 giờ nhé."]
+  ],
+  "free": [["행복", "hạnh phúc"], ["기회", "cơ hội"], ["자유", "tự do"]],
+  "trap": ["친구를 목도리를 줬어요.", "친구한테 목도리를 줬어요.", "Người nhận thì dán 한테. Chỉ món quà mới dán 를."],
+  "q": [
+    { "k": "order", "q": "Hôm qua vì lạnh nên tôi nghỉ ở nhà.", "a": ["어제", "추워서", "집에서", "쉬었어요"] },
+    { "k": "pick", "q": "Bạn muốn rủ ai đó cùng ăn. Nói thế nào?", "o": ["같이 먹을래요?", "먹었어요?", "먹고 싶어서요."] },
+    { "k": "ear", "o": ["친구한테 선물을 줬어요.", "친구한테 선물을 줄 거예요."], "vi": ["Tôi đã tặng quà cho bạn tôi.", "Tôi sẽ tặng quà cho bạn tôi."] }
+  ],
+  "src": [
+    { "h": "ㅌ đứng trước 이 đổi thành ㅊ", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 17", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["굳이[구지]", "밭이[바치]"] },
+    { "h": "Sau âm cuối ㄱ, chữ sau đọc căng", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 23", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["국밥[국빱]"] },
+    { "h": "고 싶다 nghĩa là “muốn”", "t": "Wiktionary tiếng Anh, mục -고", "u": "https://en.wiktionary.org/wiki/-%EA%B3%A0", "k": ["expressing the desired action to 싶다"] },
+    { "h": "한테 đi sau người nhận", "t": "Wiktionary tiếng Anh, mục -한테", "u": "https://en.wiktionary.org/wiki/-%ED%95%9C%ED%85%8C", "k": ["친구한테 생일 선물을"] },
+    { "h": "을래요 dùng để hỏi ý muốn của người nghe", "t": "Wiktionary tiếng Anh, mục -을래", "u": "https://en.wiktionary.org/wiki/-%EC%9D%84%EB%9E%98", "k": ["Used to ask about the intention of the listener"] },
+    { "h": "어서 nói lý do", "t": "Wiktionary tiếng Anh, mục -어서", "u": "https://en.wiktionary.org/wiki/-%EC%96%B4%EC%84%9C", "k": ["the first clause is the cause or reason to the second clause"] },
+    { "h": "행복 gốc Hán là 幸福", "t": "Wiktionary tiếng Anh, mục 행복", "u": "https://en.wiktionary.org/wiki/%ED%96%89%EB%B3%B5", "k": ["幸福", "happiness"] },
+    { "h": "기회 gốc Hán là 機會", "t": "Wiktionary tiếng Anh, mục 기회", "u": "https://en.wiktionary.org/wiki/%EA%B8%B0%ED%9A%8C", "k": ["機會", "opportunity"] },
+    { "h": "자유 gốc Hán là 自由", "t": "Wiktionary tiếng Anh, mục 자유", "u": "https://en.wiktionary.org/wiki/%EC%9E%90%EC%9C%A0", "k": ["自由", "freedom"] }
+  ]
+}

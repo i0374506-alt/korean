@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-21",
+  "t": "Các ngày trong tuần",
+  "hook": "Hôm nay là thứ hai. Tiếng Việt đếm thứ hai, thứ ba, còn tiếng Hàn gọi ngày theo mặt trăng, cây, vàng và mặt trời.",
+  "b": [
+    { "h": "Bốn ngày, bốn chữ Hán quen thuộc", "p": "Ngày nào cũng kết thúc bằng 요일. Chỉ cần nhớ chữ đầu tiên.", "play": [["월요일", "thứ hai, 월 là nguyệt (mặt trăng)"], ["목요일", "thứ năm, 목 là mộc (cây)"], ["금요일", "thứ sáu, 금 là kim (vàng)"], ["일요일", "chủ nhật, 일 là nhật (mặt trời)"]] },
+    { "h": "Âm cuối nhảy sang 요", "grid": [["Viết", "Đọc"], ["월요일", "워료일"], ["목요일", "모교일"], ["금요일", "그묘일"], ["일요일", "이료일"]] },
+    { "h": "Thêm 에 để nói “vào ngày đó”", "p": "Bạn đã dùng 에 cho nơi đến. 에 cũng đi sau thời gian, nên một câu có thể có hai chữ 에.", "vn": [["Thứ hai", "t"], ["tôi đi", "v"], ["đến công ty", "p"]], "sent": [["월요일에", "t"], ["회사에", "p"], ["가요", "v"]] }
+  ],
+  "say": [["월요일에 회사에 가요.", "Thứ hai tôi đi đến công ty."], ["금요일에 친구를 만나요.", "Thứ sáu tôi gặp bạn."], ["일요일에 집에서 쉬어요.", "Chủ nhật tôi nghỉ ở nhà."]],
+  "role": [
+    ["A", "월요일에 뭐 해요?", "Thứ hai bạn làm gì?"],
+    ["B", "회사에 가요.", "Tôi đi đến công ty."],
+    ["A", "금요일에 시간 있어요?", "Thứ sáu bạn có thời gian không?"],
+    ["B", "아니요, 금요일에 친구를 만나요.", "Không, thứ sáu tôi gặp bạn tôi."],
+    ["A", "그럼 일요일에 시간 있어요?", "Vậy chủ nhật có thời gian không?"],
+    ["B", "네, 있어요. 일요일에 만나요.", "Có. Chủ nhật gặp nhau nhé."]
+  ],
+  "free": [["일기", "nhật ký"], ["보고", "báo cáo"], ["관리", "quản lý"]],
+  "trap": ["일요일에서 쉬어요.", "일요일에 쉬어요.", "Thời gian đi với 에. 에서 ở đây là nơi một hành động diễn ra."],
+  "q": [
+    { "k": "order", "q": "Thứ hai tôi đi đến công ty.", "a": ["월요일에", "회사에", "가요"] },
+    { "k": "ear", "o": ["금요일", "일요일", "월요일"], "vi": ["thứ sáu", "chủ nhật", "thứ hai"] },
+    { "k": "pick", "q": "목요일 đọc như thế nào?", "o": ["모교일", "목요일", "모요일"] }
+  ],
+  "src": [
+    { "h": "Âm cuối nhảy sang khi phía sau là nguyên âm", "t": "Viện Ngôn ngữ Quốc gia Hàn Quốc, Quy tắc phát âm chuẩn, điều 13", "u": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002", "k": ["옷이[오시]", "있어[이써]"] },
+    { "h": "월요일 là thứ hai, 월 là mặt trăng, đọc là [워료일]", "t": "Wiktionary tiếng Anh, mục 월요일", "u": "https://en.wiktionary.org/wiki/%EC%9B%94%EC%9A%94%EC%9D%BC", "k": ["月曜日", "Monday", "“moon”", "[워료일]"] },
+    { "h": "목요일 là thứ năm, gốc Hán 木曜日, đọc là [모교일]", "t": "Wiktionary tiếng Anh, mục 목요일", "u": "https://en.wiktionary.org/wiki/%EB%AA%A9%EC%9A%94%EC%9D%BC", "k": ["木曜日", "Thursday", "[모교일]"] },
+    { "h": "금요일 là thứ sáu, gốc Hán 金曜日, đọc là [그묘일]", "t": "Wiktionary tiếng Anh, mục 금요일", "u": "https://en.wiktionary.org/wiki/%EA%B8%88%EC%9A%94%EC%9D%BC", "k": ["金曜日", "Friday", "[그묘일]"] },
+    { "h": "일요일 là chủ nhật, gốc Hán 日曜日, đọc là [이료일]", "t": "Wiktionary tiếng Anh, mục 일요일", "u": "https://en.wiktionary.org/wiki/%EC%9D%BC%EC%9A%94%EC%9D%BC", "k": ["日曜日", "Sunday", "[이료일]"] },
+    { "h": "에 đi sau nơi đến và sau thời gian", "t": "Wiktionary tiếng Anh, mục -에", "u": "https://en.wiktionary.org/wiki/-%EC%97%90", "k": ["making a point in time", "direction or destination of movement"] },
+    { "h": "일기 gốc Hán là 日記", "t": "Wiktionary tiếng Anh, mục 일기", "u": "https://en.wiktionary.org/wiki/%EC%9D%BC%EA%B8%B0", "k": ["日記", "diary"] },
+    { "h": "보고 gốc Hán là 報告", "t": "Wiktionary tiếng Anh, mục 보고", "u": "https://en.wiktionary.org/wiki/%EB%B3%B4%EA%B3%A0", "k": ["報告", "report"] },
+    { "h": "관리 gốc Hán là 管理", "t": "Wiktionary tiếng Anh, mục 관리", "u": "https://en.wiktionary.org/wiki/%EA%B4%80%EB%A6%AC", "k": ["管理", "management"] }
+  ]
+}
